@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 (2026-11-28)
+
+- The shortcut and tray icon is the Net // Works globe on a white tile (the owner's pick), in place of Thoth.
+  The tile keeps the dark globe visible on a black desktop and a dark taskbar.
+- Repository history re-authored to GitHub's private noreply address (every commit's files unchanged).
+
 ## 0.1.0 (2026-11-28)
 
 Rebuilt from the ground up as a house desktop tool. The version starts again at 0.1.0 (VERSIONING-MEMORANDUM,
@@ -9,7 +15,8 @@ compares the two numbers.
 - **One-file Windows EXE** (17.7 MB, was a 254 MB Electron folder). Python engine, Edge WebView2 window,
   no local web port: the page talks to the engine through pywebview's bridge.
 - **House UI.** The rail on the left with the spinning Net // Works globe, light and dark, the rail hides,
-  Log and Settings at its foot, red only for errors and blocks. Thoth (icon-demos) on the shortcut and tray.
+  Log and Settings at its foot, red only for errors and blocks. Thoth (icon-demos) on the shortcut and tray
+  (replaced by the globe in 0.1.1).
 - **Built for loc.gov's limits** (20 asks a minute, an hour's block past that). A governor keeps the app
   at 16 a minute and shows its count; after a 429 or a CAPTCHA page it sends nothing until the hour is up
   and opens saved copies instead.

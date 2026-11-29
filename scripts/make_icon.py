@@ -1,17 +1,16 @@
-"""Derive every icon from two sources.
+"""Derive every icon from one source: assets/nw-globe-1024.png (the Net // Works globe, the same file the
+hub and the other house tools use).
 
-    assets/nw-globe-1024.png  (the Net // Works globe, the same file the hub and the other house tools use)
-        -> assets/app.ico, assets/app.png, assets/app-32.png,
-           public/img/favicon.png, public/img/nw-globe.png
-        = the app: EXE file icon, window / taskbar / alt-tab icon, page favicon and the rail's still fallback.
+    -> assets/app.ico, assets/app.png, assets/app-32.png, public/img/favicon.png, public/img/nw-globe.png
+       = the app: EXE file icon, window / taskbar / alt-tab icon, page favicon and the rail's still fallback.
 
-    assets/thoth/thoth-master.jpg  (Thoth, the ibis-headed keeper of writing and of libraries, from the
-                               house icon-demos set, thoth-2.jpg: gold and teal on a black rounded tile)
-        -> assets/thoth.ico (16, 20, 24, 32, 40, 48, 64, 96, 256), assets/thoth-256.png,
-           docs/icon-strip.png (every frame on black and on white, to look at before shipping)
-        = the Desktop\\TOOL BOX shortcut, the Start Menu shortcut and the tray icon.
+    -> assets/globe-tile.ico (16, 20, 24, 32, 40, 48, 64, 96, 256), assets/globe-tile-256.png,
+       docs/icon-strip.png (every frame on black and on white, to look at before shipping)
+       = the Desktop\\TOOL BOX shortcut, the Start Menu shortcut and the tray icon: the same globe on a white
+       rounded tile with a grey edge. The globe is dark ink on a clear ground, so without the tile it would
+       vanish on the owner's black desktop and dark taskbar (DESKTOP-APP-MEMORANDUM, Rule 3).
 
-Globe on the app, artwork on the shortcuts and the tray: the same split as the other house tools.
+The owner picked the globe for the shortcut on 2026-11-28 ("I liked the globe icons we had"), over Thoth.
 """
 from __future__ import annotations
 
@@ -23,7 +22,6 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 IMG = ROOT / "public" / "img"
 GLOBE = ASSETS / "nw-globe-1024.png"
-ART = ASSETS / "thoth" / "thoth-master.jpg"
 GLOBE_SIZES = [16, 24, 32, 48, 64, 128, 256]
 SHORTCUT_SIZES = [16, 20, 24, 32, 40, 48, 64, 96, 256]
 
@@ -43,20 +41,16 @@ def globe(size: int) -> Image.Image:
     return _square(Image.open(GLOBE).convert("RGBA")).resize((size, size), Image.LANCZOS)
 
 
-def art(size: int) -> Image.Image:
-    """One frame from the master. The JPEG's black tile has white corners: they are cut away with the
-    tile's own rounded shape (corner radius 215 of 1024, measured), and a thin grey edge is drawn so
-    the tile still shows on the owner's black desktop (DESKTOP-APP-MEMORANDUM, Rule 3)."""
-    src = Image.open(ART).convert("RGBA")
-    big = src.size[0]
-    inset, radius = 6, 209
-    mask = Image.new("L", src.size, 0)
-    ImageDraw.Draw(mask).rounded_rectangle((inset, inset, big - 1 - inset, big - 1 - inset), radius=radius, fill=255)
-    tile = Image.new("RGBA", src.size, (0, 0, 0, 0))
-    tile.paste(src, (0, 0), mask)
-    ImageDraw.Draw(tile).rounded_rectangle((inset, inset, big - 1 - inset, big - 1 - inset), radius=radius,
-                                           outline=(92, 92, 92, 255), width=10)
-    frame = tile.resize((size, size), Image.LANCZOS)
+def tile(size: int) -> Image.Image:
+    """The globe on a white rounded tile with a grey edge, drawn at 1024 px and brought down with Lanczos;
+    a light sharpen where the lines would blur."""
+    big = 1024
+    out = Image.new("RGBA", (big, big), (0, 0, 0, 0))
+    ImageDraw.Draw(out).rounded_rectangle((0, 0, big - 1, big - 1), radius=int(big * 0.17),
+                                          fill=(255, 255, 255, 255), outline=(150, 150, 150, 255), width=12)
+    inner = globe(int(big * 0.84))
+    out.alpha_composite(inner, ((big - inner.width) // 2, (big - inner.height) // 2))
+    frame = out.resize((size, size), Image.LANCZOS)
     if size <= 32:
         frame = frame.filter(ImageFilter.UnsharpMask(radius=0.6, percent=90, threshold=2))
     return frame
@@ -89,14 +83,14 @@ def main() -> None:
     globe(64).save(IMG / "favicon.png")
     globe(128).save(IMG / "nw-globe.png")
 
-    shots = [art(s) for s in SHORTCUT_SIZES]
-    shots[-1].save(ASSETS / "thoth.ico", format="ICO", sizes=[(s, s) for s in SHORTCUT_SIZES], append_images=shots[:-1])
-    art(256).save(ASSETS / "thoth-256.png")
+    shots = [tile(s) for s in SHORTCUT_SIZES]
+    shots[-1].save(ASSETS / "globe-tile.ico", format="ICO", sizes=[(s, s) for s in SHORTCUT_SIZES], append_images=shots[:-1])
+    tile(256).save(ASSETS / "globe-tile-256.png")
     strip(shots).save(ROOT / "docs" / "icon-strip.png")
 
-    print("globe  ->", ASSETS / "app.ico", "+", IMG / "favicon.png")
-    print("thoth  ->", ASSETS / "thoth.ico", SHORTCUT_SIZES)
-    print("look at ->", ROOT / "docs" / "icon-strip.png")
+    print("globe      ->", ASSETS / "app.ico", "+", IMG / "favicon.png")
+    print("globe tile ->", ASSETS / "globe-tile.ico", SHORTCUT_SIZES)
+    print("look at    ->", ROOT / "docs" / "icon-strip.png")
 
 
 if __name__ == "__main__":

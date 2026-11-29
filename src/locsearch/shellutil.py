@@ -31,22 +31,22 @@ def icon_file() -> Path:
 
 
 def shortcut_icon_file() -> Path:
-    """Thoth, the ibis (house icon-demos set, thoth-2): Desktop shortcut, Start Menu shortcut and the tray icon.
+    """The Net // Works globe on a white tile (the owner's pick, 2026-11-28): Desktop shortcut, Start Menu shortcut and the tray icon.
 
     A shortcut needs a path that outlives the process, so a one-file EXE that has
     no assets/ folder next to it keeps a copy of its bundled icon in %LOCALAPPDATA%.
     """
-    cands = [Path(__file__).resolve().parents[2] / "assets" / "thoth.ico"]
+    cands = [Path(__file__).resolve().parents[2] / "assets" / "globe-tile.ico"]
     if getattr(sys, "frozen", False):
         exe = Path(sys.executable).resolve()
-        cands[0:0] = [exe.parent / "assets" / "thoth.ico", exe.parent / "thoth.ico"]
+        cands[0:0] = [exe.parent / "assets" / "globe-tile.ico", exe.parent / "globe-tile.ico"]
     for p in cands:
         if p.is_file():
             return p
-    bundled = BUNDLE / "assets" / "thoth.ico"
+    bundled = BUNDLE / "assets" / "globe-tile.ico"
     if not bundled.is_file():
         return Path()
-    keep = HOME / "thoth.ico"
+    keep = HOME / "globe-tile.ico"
     try:
         if not keep.is_file() or keep.stat().st_size != bundled.stat().st_size:
             keep.parent.mkdir(parents=True, exist_ok=True)
@@ -417,7 +417,7 @@ def install_shortcuts(exe: Path | None = None) -> list[Path]:
         )
     if not exe.is_file():
         return []
-    ico = shortcut_icon_file()  # Thoth, the ibis, not the app's globe
+    ico = shortcut_icon_file()  # the globe on its white tile, not the bare app globe
     if not ico.is_file():
         ico = icon_file()
     if not ico.is_file():

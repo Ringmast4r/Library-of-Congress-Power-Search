@@ -16,7 +16,7 @@ datas = [
     (str(project / "assets" / "app.ico"), "assets"),
     (str(project / "assets" / "app.png"), "assets"),
     (str(project / "assets" / "app-32.png"), "assets"),
-    (str(project / "assets" / "thoth.ico"), "assets"),
+    (str(project / "assets" / "globe-tile.ico"), "assets"),
 ]
 # The owner's Congress.gov key, built into this local EXE only (local\ is in .gitignore).
 key = project / "local" / "congress_api_key.txt"

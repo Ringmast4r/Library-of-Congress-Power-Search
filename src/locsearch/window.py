@@ -59,7 +59,7 @@ def run_window() -> None:
 
     _server.WINDOW = window  # the Save dialog for CSV export
 
-    # Tray: Thoth, the ibis, the same as the Desktop / Start Menu shortcuts. Closing the
+    # Tray: the globe on its white tile, the same as the Desktop / Start Menu shortcuts. Closing the
     # window parks the app there; Exit lives in the tray menu.
     tray = None
     hidden = {"told": False, "quitting": False}

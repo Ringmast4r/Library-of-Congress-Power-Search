@@ -8,8 +8,8 @@ A second instance never starts (window.restore_existing), so nothing stacks.
 Answers the TaskbarCreated broadcast so the icon comes back after explorer.exe
 restarts.
 
-It carries Thoth, the ibis (house icon-demos set), the same icon as the Desktop and
-Start Menu shortcuts (assets/thoth/SOURCE.txt). Left click opens the window, right click
+It carries the Net // Works globe on a white tile, the same icon as the Desktop and
+Start Menu shortcuts (scripts/make_icon.py). Left click opens the window, right click
 gives Open / Exit.
 """
 from __future__ import annotations

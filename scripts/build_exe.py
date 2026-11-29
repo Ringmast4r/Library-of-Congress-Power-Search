@@ -1,5 +1,5 @@
 """Build LOC-Power-Search.exe into dist/ and copy it to the project folder,
-then re-stamp the Desktop, Start Menu and project-folder shortcuts (Thoth, the ibis icon,
+then re-stamp the Desktop, Start Menu and project-folder shortcuts (the globe on a white tile,
 the app's AppUserModelID). The owner's Congress.gov key (local\congress_api_key.txt) is built in.
 
 A running copy is closed first, or the copy gets Permission denied. It is asked to exit through its

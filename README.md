@@ -2,7 +2,7 @@
 
 <img src="docs/globe.gif" alt="The Net // Works globe turning beside the LOC // Power Search wordmark, recorded from the real window" width="420">
 
-**LOC // Power Search** · the Library of Congress digital collections and Congress.gov, from a desktop window · 0.1.0
+**LOC // Power Search** · the Library of Congress digital collections and Congress.gov, from a desktop window · 0.1.1
 
 [![Windows](https://img.shields.io/badge/Windows-one--file_EXE-CC0000?style=for-the-badge&labelColor=000000&logo=windows&logoColor=white)](#install)
 [![Limits](https://img.shields.io/badge/loc.gov-16_of_20_asks_a_minute-000000?style=for-the-badge&labelColor=000000)](#inside-locgovs-limits)
@@ -10,7 +10,7 @@
 [![No port](https://img.shields.io/badge/Local-no_web_port-000000?style=for-the-badge&labelColor=000000)](#how-it-is-built)
 [![Tests](https://img.shields.io/badge/Tests-28_passing-CC0000?style=for-the-badge&labelColor=000000&logo=pytest&logoColor=white)](./tests)
 
-<img src="assets/thoth-256.png" alt="Thoth, the ibis-headed keeper of writing: the shortcut and tray icon" width="120">
+<img src="assets/globe-tile-256.png" alt="The Net // Works globe on a white tile: the shortcut and tray icon" width="120">
 
 </div>
 
@@ -28,7 +28,7 @@ you@loc:~$ cat loc-power-search.txt
   LIMITS:    stays under loc.gov's 20 asks a minute; after a block it sends nothing for the hour
   CONGRESS:  bills, public laws and members from Congress.gov (needs your own api.data.gov key)
   NETWORK:   only loc.gov, tile.loc.gov and api.congress.gov. No web port, no telemetry
-  STATUS:    [ 0.1.0 ]  Windows 10 and 11
+  STATUS:    [ 0.1.1 ]  Windows 10 and 11
 ```
 
 > Not affiliated with or endorsed by the Library of Congress.
