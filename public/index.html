@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LOC // Power Search</title>
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/loc.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="rail">
+      <div class="brand">
+        <span class="mark globe-live" role="img" aria-label="Net // Works, the globe turning"><img src="img/nw-globe.png" alt=""></span>
+        <div>
+          <div class="wordmark">LOC <span class="slash">//</span> Power Search</div>
+          <div class="tag">Library of Congress, fast</div>
+        </div>
+        <button type="button" class="theme-btn" id="theme" title="Light / dark" aria-label="Toggle light or dark">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+        </button>
+      </div>
+
+      <div class="src-toggle" role="group" aria-label="Where to search">
+        <button type="button" data-src="loc" class="on">Library of Congress</button>
+        <button type="button" data-src="congress">Congress.gov</button>
+      </div>
+
+      <form id="search-form" class="rail-search" autocomplete="off">
+        <div class="search">
+          <input type="search" id="q" placeholder="Search the collections" spellcheck="false" aria-label="Search">
+          <button type="submit" id="go">Search</button>
+        </div>
+        <div id="loc-opts" class="opts">
+          <label class="opt"><span>Format</span><select id="format"></select></label>
+          <div class="opt-row">
+            <label class="opt"><span>From</span><input id="date-from" type="number" min="1000" max="2100" placeholder="year"></label>
+            <label class="opt"><span>To</span><input id="date-to" type="number" min="1000" max="2100" placeholder="year"></label>
+          </div>
+          <div class="opt-row">
+            <label class="opt"><span>Order</span>
+              <select id="sort">
+                <option value="">Best match</option>
+                <option value="date">Oldest first</option>
+                <option value="date_desc">Newest first</option>
+                <option value="title_s">Title A-Z</option>
+              </select>
+            </label>
+            <label class="opt"><span>Per ask</span>
+              <select id="per">
+                <option>25</option><option>50</option><option>100</option><option>250</option><option>500</option><option>1000</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div id="congress-opts" class="opts hidden">
+          <p class="opt-hint">A bill (<b>HR 815</b>, <b>S 25 118th</b>), a public law (<b>PL 118-50</b>), or a member's name. Empty: the newest bills.</p>
+          <label class="check"><input type="checkbox" id="former"> Former members too</label>
+        </div>
+      </form>
+
+      <div class="rail-scans-head">
+        <div class="rail-label">Recent searches</div>
+        <button type="button" class="link-btn" id="btn-hide-rail">Hide</button>
+      </div>
+      <nav class="scans" id="history" aria-label="Recent searches"></nav>
+
+      <div class="rail-foot">
+        <span id="gov-loc">loc.gov</span>
+        <span id="gov-img"></span>
+        <div class="rail-foot-row">
+          <button type="button" class="link-btn" id="btn-kept">Kept</button>
+          <button type="button" class="link-btn" id="btn-log">Log</button>
+          <button type="button" class="link-btn" id="btn-settings">Settings</button>
+        </div>
+        <span id="version">Net Works Lab LLC</span>
+        <div id="settings-panel" class="settings-panel hidden">
+          <div class="settings-head">
+            <span>Settings</span>
+            <button type="button" class="link-btn" id="settings-close">Close</button>
+          </div>
+          <p class="settings-label">When the window closes</p>
+          <button type="button" class="settings-choice" data-close="tray">Close to tray</button>
+          <button type="button" class="settings-choice" data-close="quit">Close application</button>
+          <p class="settings-label">Saved on this computer</p>
+          <p class="settings-note" id="storage-note">...</p>
+          <button type="button" class="settings-choice" id="clear-cache">Clear saved answers and pictures</button>
+          <button type="button" class="settings-choice" id="clear-history">Clear recent searches</button>
+          <p class="settings-label">Congress.gov key</p>
+          <p class="settings-note" id="key-note"></p>
+          <p class="settings-note" id="settings-note"></p>
+        </div>
+      </div>
+    </aside>
+    <button type="button" class="rail-expand hidden" id="btn-show-rail">Show</button>
+
+    <div id="log-drawer" class="log-drawer hidden">
+      <div class="log-head">
+        <span id="log-title">launch.log · live</span>
+        <span class="log-tools"><button type="button" class="link-btn" id="log-close">Close</button></span>
+      </div>
+      <pre id="log-body"></pre>
+    </div>
+
+    <main class="main">
+      <div class="progress done" id="progress"><div class="progress-bar" id="progress-bar"></div></div>
+
+      <!-- nothing searched yet -->
+      <section class="workspace" id="v-welcome">
+        <span class="globe-big globe-live" id="welcome-globe" role="img" aria-label="Net // Works, the globe turning"><img src="img/nw-globe.png" alt=""></span>
+        <div class="eyebrow">Library of Congress</div>
+        <h2>Search the digital collections without the wait.</h2>
+        <p class="lede">One ask brings back up to 1,000 results, which you then filter, sort and page through here instantly. Every answer and every picture is kept on this computer, so a search run again opens at once, even when loc.gov is slow or down.</p>
+        <div class="tips">
+          <div class="card"><h3>Pick a format</h3><p class="why">Photos, Maps, Newspapers and the other formats have their own fast door at loc.gov. Everything goes through the slow all-in-one search.</p></div>
+          <div class="card"><h3>Narrow with the facets</h3><p class="why">After a search, the left column lists loc.gov's own facets (subject, place, dates, collection) with counts. One click narrows.</p></div>
+          <div class="card"><h3>Inside loc.gov's limits</h3><p class="why">loc.gov blocks a computer for an hour past 20 asks a minute. The app stays under that and shows its count at the foot of the rail.</p></div>
+          <div class="card"><h3>Congress.gov</h3><p class="why">Bills, public laws and members, with your key built in. Switch at the top of the rail.</p></div>
+        </div>
+      </section>
+
+      <!-- loc.gov results -->
+      <section class="workspace hidden" id="v-results">
+        <div class="dossier-head">
+          <div class="head-text">
+            <div class="eyebrow" id="r-eyebrow">Everything</div>
+            <h1 id="r-title"></h1>
+            <div class="meta" id="r-meta"></div>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="ghost" id="r-refresh" title="Ask loc.gov again instead of using the saved copy">Refresh</button>
+            <button type="button" class="ghost" id="r-web">Open on loc.gov</button>
+            <button type="button" class="ghost" id="r-export">Export CSV</button>
+          </div>
+        </div>
+        <div class="findings hidden" id="r-notice"></div>
+        <div class="active-chips hidden" id="r-active"></div>
+        <div class="res-layout">
+          <aside class="facets" id="r-facets"></aside>
+          <div class="res-main">
+            <div class="res-tools">
+              <input type="search" id="refine" class="refine" placeholder="Filter these results" spellcheck="false" aria-label="Filter these results">
+              <button type="button" class="toggle" id="pics-only" aria-pressed="false">Pictures only</button>
+              <div class="seg" role="group" aria-label="View">
+                <button type="button" data-view="gallery" class="on">Gallery</button>
+                <button type="button" data-view="list">List</button>
+              </div>
+              <label class="size-pick" id="size-pick"><span>Size</span><input type="range" id="tile-size" min="120" max="320" step="10" value="180"></label>
+            </div>
+            <div id="grid" class="grid gallery"></div>
+            <div class="more-row">
+              <span class="note" id="r-count"></span>
+              <button type="button" class="ghost hidden" id="r-more">Load the next page</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- one loc.gov item -->
+      <section class="workspace hidden" id="v-item">
+        <div class="dossier-head">
+          <div class="head-text">
+            <div class="eyebrow" id="i-eyebrow">Item</div>
+            <h1 id="i-title"></h1>
+            <div class="meta" id="i-meta"></div>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="ghost" id="i-back">Back</button>
+            <button type="button" class="ghost" id="i-prev" title="The result before (Left arrow)">Before</button>
+            <button type="button" class="ghost" id="i-next" title="The result after (Right arrow)">After</button>
+            <button type="button" class="ghost" id="i-keep">Keep</button>
+            <button type="button" class="ghost" id="i-web">Open on loc.gov</button>
+          </div>
+        </div>
+        <div class="findings hidden" id="i-notice"></div>
+        <div class="item-layout">
+          <figure class="item-figure" id="i-figure">
+            <div class="frame" id="i-frame"><span class="note">No picture.</span></div>
+            <figcaption class="pager hidden" id="i-pager">
+              <button type="button" class="link-btn" id="i-page-prev">Before</button>
+              <span id="i-page-label"></span>
+              <button type="button" class="link-btn" id="i-page-next">After</button>
+              <button type="button" class="link-btn" id="i-full">Full size</button>
+            </figcaption>
+          </figure>
+          <div class="item-facts">
+            <div class="card" id="i-summary-card"><h3>Summary</h3><p id="i-summary"></p></div>
+            <div class="card" id="i-who-card"><h3>Contributors</h3><div id="i-who" class="taglist"></div></div>
+            <div class="card" id="i-subj-card"><h3>Subjects</h3><div id="i-subj" class="taglist"></div></div>
+            <div class="card" id="i-rights-card"><h3>Rights</h3><p id="i-rights" class="why"></p></div>
+          </div>
+        </div>
+        <div class="card"><h3>Every field</h3><div class="table-scroll"><table id="i-fields"></table></div></div>
+        <div class="card" id="i-files-card"><h3>Files</h3><div class="table-scroll"><table id="i-files"></table></div></div>
+        <div class="card" id="i-cite-card"><h3>Cite this</h3><div id="i-cite"></div></div>
+      </section>
+
+      <!-- kept items -->
+      <section class="workspace hidden" id="v-kept">
+        <div class="dossier-head">
+          <div class="head-text">
+            <div class="eyebrow">Kept</div>
+            <h1>Kept items</h1>
+            <div class="meta" id="k-meta"></div>
+          </div>
+          <div class="head-actions"><button type="button" class="ghost" id="k-export">Export CSV</button></div>
+        </div>
+        <div id="k-grid" class="grid gallery"></div>
+      </section>
+
+      <!-- Congress.gov -->
+      <section class="workspace hidden" id="v-congress">
+        <div class="dossier-head">
+          <div class="head-text">
+            <div class="eyebrow" id="c-eyebrow">Congress.gov</div>
+            <h1 id="c-title"></h1>
+            <div class="meta" id="c-meta"></div>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="ghost hidden" id="c-back">Back</button>
+            <button type="button" class="ghost hidden" id="c-keep">Keep</button>
+            <button type="button" class="ghost hidden" id="c-web">Open on Congress.gov</button>
+          </div>
+        </div>
+        <div class="findings hidden" id="c-notice"></div>
+        <div id="c-body"></div>
+      </section>
+    </main>
+  </div>
+  <script src="js/engine.js"></script>
+  <script src="js/globe.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

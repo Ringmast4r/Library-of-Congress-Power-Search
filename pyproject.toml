@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loc-power-search"
+dynamic = ["version"]   # the one source of truth is src/locsearch/__init__.py
+description = "The Library of Congress digital collections and Congress.gov, searched from a desktop window."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "ringmast4r" }]
+
+[project.scripts]
+loc-power-search = "locsearch.__main__:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "locsearch.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

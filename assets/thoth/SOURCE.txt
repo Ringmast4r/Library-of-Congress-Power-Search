@@ -1,0 +1,13 @@
+thoth-master.jpg
+
+Thoth, the ibis-headed keeper of writing and of libraries (Thoth set, "Thoth 2", "Ibis-headed"). From the
+house icon-demos set (D:\03 Website Library\Net Works Hub\public\icon-demos\thoth-2.jpg, gold and teal on a
+black rounded tile), copied here unchanged on 2026-11-28.
+
+scripts\make_icon.py cuts the JPEG's white corners away along the tile's own rounded edge, draws a thin
+grey border so the tile shows on the black desktop, and renders assets\thoth.ico (16 to 256 px),
+assets\thoth-256.png and docs\icon-strip.png. It is the Desktop\TOOL BOX shortcut, the Start Menu
+shortcut and the tray icon. The EXE and the window wear the Net // Works globe.
+
+Picked by the agent for a library search (the keeper of the written word) and not worn by any other
+tool; the owner has the last word on shortcut art (DESKTOP-APP-MEMORANDUM, Rule 3).

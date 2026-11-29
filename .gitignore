@@ -1,0 +1,21 @@
+# the owner's Congress.gov key: built into the local EXE only, never committed or released
+local/
+
+# build output and the EXE (it carries the key)
+build/
+dist/
+*.exe
+*.exe.sha256
+*.lnk
+
+# runtime data
+data/
+webview/
+launch.log
+boot.log
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc

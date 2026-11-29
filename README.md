@@ -1,202 +1,132 @@
 <div align="center">
 
-<img width="100%" alt="LOC POWER SEARCH" src="https://capsule-render.vercel.app/api?type=waving&color=0:000000,100:7A225A&height=220&section=header&text=LOC%20POWER%20SEARCH&fontSize=60&fontColor=ffffff&animation=twinkling&fontAlignY=35&desc=Desktop%20%7C%20JavaScript%20%7C%20Electron%20%7C%20Search&descSize=16&descAlignY=58"/>
+<img src="docs/globe.gif" alt="The Net // Works globe turning beside the LOC // Power Search wordmark, recorded from the real window" width="420">
 
-`Desktop` [`JavaScript`](https://developer.mozilla.org/en-US/docs/Web/JavaScript) [`Electron`](https://www.electronjs.org/) `Search` - Desktop search tool for the Library of Congress digital collections, built for faster, more visual browsing than the default web interface. Not affiliated with the LoC.
+**LOC // Power Search** · the Library of Congress digital collections and Congress.gov, from a desktop window · 0.1.0
 
-[![Typing SVG](https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=20&pause=1000&color=7A225A&center=true&vCenter=true&multiline=true&repeat=true&width=950&height=90&lines=Desktop+search+tool+for+the+Library+of+Congress+digital+collections%2C+built...%3BDesktop+%2F+JavaScript+%2F+Electron+%2F+Search)](https://git.io/typing-svg)
+[![Windows](https://img.shields.io/badge/Windows-one--file_EXE-CC0000?style=for-the-badge&labelColor=000000&logo=windows&logoColor=white)](#install)
+[![Limits](https://img.shields.io/badge/loc.gov-16_of_20_asks_a_minute-000000?style=for-the-badge&labelColor=000000)](#inside-locgovs-limits)
+[![Saved](https://img.shields.io/badge/Every_answer-kept_on_disk-CC0000?style=for-the-badge&labelColor=000000)](#why-it-is-faster)
+[![No port](https://img.shields.io/badge/Local-no_web_port-000000?style=for-the-badge&labelColor=000000)](#how-it-is-built)
+[![Tests](https://img.shields.io/badge/Tests-28_passing-CC0000?style=for-the-badge&labelColor=000000&logo=pytest&logoColor=white)](./tests)
 
-![Existing project screenshot or recording](capture.png)
-
-<br>
-
-[![Project](https://img.shields.io/badge/Project-Library--of--Congress--Power--Search-7A225A?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Ringmast4r/Library-of-Congress-Power-Search)
-[![Format](https://img.shields.io/badge/Format-JavaScript-000000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Ringmast4r/Library-of-Congress-Power-Search/tree/master)
-
-[![Stars](https://img.shields.io/github/stars/Ringmast4r/Library-of-Congress-Power-Search?style=flat-square&color=7A225A)](https://github.com/Ringmast4r/Library-of-Congress-Power-Search/stargazers)
-[![Forks](https://img.shields.io/github/forks/Ringmast4r/Library-of-Congress-Power-Search?style=flat-square&color=7A225A)](https://github.com/Ringmast4r/Library-of-Congress-Power-Search/network/members)
-[![Repo Size](https://img.shields.io/github/repo-size/Ringmast4r/Library-of-Congress-Power-Search?style=flat-square&color=7A225A)](https://github.com/Ringmast4r/Library-of-Congress-Power-Search)
-[![Last Commit](https://img.shields.io/github/last-commit/Ringmast4r/Library-of-Congress-Power-Search?style=flat-square&color=7A225A)](https://github.com/Ringmast4r/Library-of-Congress-Power-Search/commits/master)
+<img src="assets/thoth-256.png" alt="Thoth, the ibis-headed keeper of writing: the shortcut and tray icon" width="120">
 
 </div>
 
 ---
 
-# LOC Power Search
+## `> what_is_this`
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue)](https://github.com/Ringmast4r/Library-of-Congress-Power-Search)
-[![Electron](https://img.shields.io/badge/Electron-30.5.1-47848F?logo=electron)](https://www.electronjs.org/)
+```bash
+you@loc:~$ cat loc-power-search.txt
 
-A powerful desktop search tool for the Library of Congress digital collections. I wanted a better way to search the Library of Congress - something faster and more visual than the default web interface. This application delivers exactly that.
+  PURPOSE:   search the Library of Congress digital collections without loc.gov's slow pages
+  ONE ASK:   up to 1,000 results, then filter, sort and page through them here at once
+  FACETS:    loc.gov's own (format, dates, collection, subject, place, contributor, language), with counts
+  KEPT:      every answer and every picture saved on this computer; run it again, it opens at once
+  LIMITS:    stays under loc.gov's 20 asks a minute; after a block it sends nothing for the hour
+  CONGRESS:  bills, public laws and members from Congress.gov (needs your own api.data.gov key)
+  NETWORK:   only loc.gov, tile.loc.gov and api.congress.gov. No web port, no telemetry
+  STATUS:    [ 0.1.0 ]  Windows 10 and 11
+```
 
-**Not affiliated with or endorsed by the Library of Congress.**
+> Not affiliated with or endorsed by the Library of Congress.
 
-![LOC Power Search Gallery View](capture.png)
+---
 
-<a id="why-i-built-this"></a>
-## `> why_i_built_this`
+## Why it is faster
 
-The Library of Congress has an incredible digital collection, but their default search interface makes it difficult to browse visually and explore large result sets efficiently. I discovered they offer API access (with free API keys available), so I built this desktop application to provide a superior search experience.
+loc.gov is the slow part, not the browser. On 28 November 2026 the same search ("lighthouse") took
+**12 to 40 seconds** through the all-in-one `/search/` endpoint and anywhere from **1.5 to 40 seconds**
+through `/photos/`. Nothing on this side can make loc.gov answer sooner, so the app makes you wait for it
+as rarely as possible:
 
-<a id="key-features"></a>
-## `> key_features`
+| What | How |
+|:--|:--|
+| Ask once, use many times | Every answer is saved (SQLite). A search opens from the saved copy for a day, an item for a month; Refresh asks again. When loc.gov fails, the last copy opens. |
+| Big pages | One ask brings up to 1,000 results. The filter box and Pictures only work on what is loaded, with no new ask. |
+| The fast doors | Photos, Maps, Newspapers, Manuscripts, Books, Audio, Film and Video, Notated Music and Web Archives each have their own loc.gov endpoint, which usually answers sooner than `/search/`. |
+| Ahead of you | When there is room under the limit, the next page is fetched while you look at this one. |
+| Pictures once | Thumbnails and large pictures are fetched by the app, once, and kept on disk. |
+| No frozen window | A live line shows the seconds and, when the app is waiting its turn, how long. |
 
-**Gallery Mode** - The star of the show. View hundreds of results in a high-density gallery grid that makes visual browsing fast and satisfying. This is the primary reason this tool exists.
+## Inside loc.gov's limits
 
-**Massive Results Per Page** - Increase search results to see many more items at once, dramatically reducing pagination and making it easier to find what you're looking for.
+loc.gov's [published limits](https://www.loc.gov/apis/json-and-yaml/working-within-limits/): the JSON
+API takes **20 requests a minute** and the picture servers **150**. Past that you get a 429 or a CAPTCHA
+page and a **one-hour block**, and the hour starts again with every request made during it.
 
-**No API Key Required** - Works out of the box with public requests. However, getting a free API key from the Library of Congress is recommended for better performance and higher rate limits.
+- The app's governor allows **16** a minute for the API and **110** for pictures. The count shows at the
+  foot of the rail.
+- After a 429 or a CAPTCHA page the app sends **nothing** to that service until the hour is up, and tells
+  you when that is. Saved searches and items still open.
+- The page never loads a picture from loc.gov itself. A gallery scrolled fast would ask for hundreds a
+  minute; instead the window asks the engine for the pictures it is showing, newest first, and the engine
+  keeps inside the limit.
 
-**Dual View Modes** - Toggle instantly between dense Gallery view for visual scanning and detailed List view for metadata-rich browsing.
+## What it does
 
-**Smart Performance** - Client-side caching and next-page prefetching make navigation smooth and responsive.
+- **Search** the collections with a format, a date range, an order and a page size (25 to 1,000).
+- **Facets**: loc.gov's own facets for the search, with counts. One click narrows; the filters that are on
+  show as pills above the results, and a click takes one off.
+- **Gallery or list**, a size slider for the gallery, the filter box, Pictures only, Load the next page.
+- **An item**, in the window: the picture (the large size when loc.gov keeps one) and its other pictures,
+  the summary, contributors and subjects (a click searches for one), every field, the resource pages and
+  files, Cite this, Before and After through the results, Keep.
+- **Recent searches** in the rail, **Kept** items, **Export CSV** of the results or the kept items.
+- **Congress.gov**: a bill by citation (`HR 815`, `S 25 118th`, `H.Res. 5`) with its summary, actions, text
+  versions, cosponsors, subjects and related bills; a public law (`PL 118-50`); a member by name, current
+  or everyone since 1789, with their terms and sponsored bills; the current Congress's newest bills.
+  Congress.gov's API has no word search, so these are lookups.
 
-**Multiple Themes** - Choose from 8 themes: Deep, Forest, Rose, Flag, Purple, Red, Black, and Black+Gold.
+## Install
 
-**Optimized Layout** - Adapts beautifully from small screens to ultrawide 5120×1440 displays.
+Windows 10 or 11 with the Edge WebView2 runtime (Windows 11 has it).
 
-<a id="why-its-better-than-the-default-search"></a>
-## `> why_its_better_than_the_default_search`
+```powershell
+py -3.11 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m pytest tests          # no build without a pass
+.venv\Scripts\python scripts\make_icon.py     # icons from assets\
+.venv\Scripts\python scripts\build_exe.py     # LOC-Power-Search.exe + shortcuts
+```
 
-- **Gallery-first**: See 10x more visual results at once to rapidly scan and discover
-- **Customizable page size**: Load hundreds of results instead of being limited to small pages
-- **Faster workflow**: Local caching + prefetching eliminates loading delays
-- **Cleaner interface**: Everything is optimized for focus and efficiency
-- **Keyboard-friendly**: Navigate and search without reaching for the mouse
+`run.py` opens the window from the source; `run.py search lighthouse --format photos` and
+`run.py congress "HR 815 118th"` answer in the terminal.
 
-<a id="data-sources"></a>
-## `> data_sources`
+### The Congress.gov key
 
-- LOC Collections (https://www.loc.gov)
-- Prints & Photographs Online Catalog (PPOC) (https://www.loc.gov/pictures/)
+Congress.gov needs a free key from [api.data.gov](https://api.data.gov/signup/). Put it alone in
+`local\congress_api_key.txt` before building; the build puts it inside the EXE. `local\` is in
+`.gitignore`, and an EXE built with a key is for your own computer: do not share it. loc.gov itself needs
+no key.
 
-PPOC is image-first by design; for LOC Collections, the gallery view automatically selects records with image previews when Gallery is active.
+## How it is built
 
-<a id="installation"></a>
-## `> installation`
+| Part | What |
+|:--|:--|
+| `src/locsearch/loc.py` | loc.gov: search, facets, items, the saved-copy fallback |
+| `src/locsearch/congress.py` | Congress.gov lookups; the key goes only to api.congress.gov and never into a cache key, a log or an error |
+| `src/locsearch/governor.py` | the per-service rate and the one-hour block, remembered across restarts |
+| `src/locsearch/thumbs.py` | pictures fetched once inside the limit, kept on disk, handed to the page as `file:///` |
+| `src/locsearch/store.py` | SQLite: saved answers, recent searches, kept items |
+| `src/locsearch/server.py` | the engine's routes, reached through pywebview's `js_api` bridge (no web server, no port) |
+| `public/` | the window: house `style.css` + `loc.css`, `app.js`, the live globe (`globe.js`) |
+| `packager/`, `scripts/build_exe.py` | the one-file EXE (PyInstaller) with its version resource and shortcuts |
+| `tests/` | pytest against saved answers; no test touches the network |
 
-### Windows (Recommended)
+Data lives in `%LOCALAPPDATA%\LOCPowerSearch` (`data\loc.sqlite`, `data\thumbs\`). Settings can clear it.
 
-**Option 1: Download the Installer (Easiest)**
-1. Go to [Releases](https://github.com/Ringmast4r/Library-of-Congress-Power-Search/releases)
-2. Download `LOC-Power-Search-1.2.0-Setup.exe`
-3. Run the installer
-4. Launch the application
+## History
 
-**Note:** Windows may show a warning about an "unknown publisher" because the app isn't code-signed. Click "More info" → "Run anyway" to proceed.
-
-**Option 2: Run from Source**
-1. Install [Node.js 18+](https://nodejs.org/)
-2. Clone or download this repository
-3. Open terminal in the project folder
-4. Run: `npm install`
-5. Run: `npm start`
-
-### macOS
-
-1. Install [Node.js 18+](https://nodejs.org/)
-2. Clone or download this repository
-3. Open terminal in the project folder
-4. Run: `npm install`
-5. Run: `npm start`
-
-To build a macOS app package, run: `npm run dist`
-
-### Linux
-
-1. Install Node.js 18+ (via your package manager)
-2. Clone or download this repository
-3. Open terminal in the project folder
-4. Run: `npm install`
-5. Run: `npm start`
-
-To build a Linux package, run: `npm run dist`
-
-<a id="usage"></a>
-## `> usage`
-
-- Choose Data Source: LOC Collections or PPOC.
-- Enter keywords and optional filters (collection, format, dates, language, sort, page size).
-- Run Search.
-- Toggle views:
-  - List View: metadata-focused, two-column cards.
-  - Gallery View: dense, uniform thumbnails ideal for visual scanning.
-- Open Details:
-  - Click “Details” on a card (or in Gallery, on the tile’s overlay button). Clicking a tile opens the LOC/PPOC page in your browser.
-
-Tips
-- Use quotes for exact phrases.
-- Combine filters for more precise results.
-- For PPOC imagery, try subject keywords plus date ranges.
-
-<a id="api-key-optional-but-recommended"></a>
-## `> api_key_optional_but_recommended`
-
-**You don't need an API key** - the app works perfectly fine with public requests by default.
-
-**However, getting a free API key is recommended** for better performance and higher rate limits when doing intensive searching.
-
-**How to get a free API key:**
-1. Visit the [Library of Congress API page](https://www.loc.gov/apis/)
-2. Request a free API key (it's quick and easy)
-3. Once you receive it, paste it in the "API Key" field in the app and click Save
-
-**Privacy:** Your API key is stored locally on your computer only (localStorage). It's never sent anywhere except directly to the Library of Congress with your search requests.
-
-<a id="themes"></a>
-## `> themes`
-
-Click the small circular toggle next to the Save button to cycle themes:
-- Deep (default)
-- Forest
-- Rose
-- Flag (subtle photo of the U.S. flag)
-- Purple
-- Red
-- Black (high-contrast)
-- Black+Gold
-
-Your selection is saved locally and restored on launch.
-
-<a id="privacy--storage"></a>
-## `> privacy__storage`
-
-Stored locally in your Electron profile (localStorage):
-- API key (if you provide one)
-- Theme preference
-
-No analytics or tracking are included.
-
-<a id="packaging"></a>
-## `> packaging`
-
-The project uses electron-builder to produce a Windows installer:
-- Output: dist/LOC-Power-Search-<version>-Setup.exe
-- A code-signing certificate is not included; Windows may warn about an unknown publisher.
-
-<a id="troubleshooting"></a>
-## `> troubleshooting`
-
-- Requests throttled or slow: Add an API key or slow down rapid paging.
-- “No preview” in some LOC results: Not all LOC items include thumbnails; Gallery filters out non-image items when Gallery is selected.
-- Installer warnings: Expected without code signing. You can still run in dev with npm start.
-
-<a id="disclaimer"></a>
-## `> disclaimer`
-
-- Not affiliated with or endorsed by the Library of Congress.
-- Do not use the official LOC logo/seal in a way that implies endorsement. Use nominative text references only.
-
-<a id="license"></a>
-## `> license`
-
-MIT
+0.1.0 replaces the Electron app this repository held up to v1.2.0 (tag `v1.2.0`). See
+[CHANGELOG.md](CHANGELOG.md).
 
 ---
 
 <div align="center">
 
-<img width="100%" alt="LOC POWER SEARCH footer" src="https://capsule-render.vercel.app/api?type=waving&color=0:7A225A,100:000000&height=120&section=footer&text=RINGMAST4R%20%2F%2F%20SEARCH&fontSize=18&fontColor=ffffff&fontAlignY=65"/>
+Built by Net Works Lab LLC · MIT License · Not affiliated with the Library of Congress
 
 </div>

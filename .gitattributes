@@ -1,0 +1,4 @@
+# The source archive that goes to Downstream // Updates beside each build is source only:
+# the built EXE and its shortcut stay out of it (the build itself is published as its own signed file).
+LOC-Power-Search.exe export-ignore
+*.lnk export-ignore

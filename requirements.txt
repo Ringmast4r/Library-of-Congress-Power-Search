@@ -1,0 +1,6 @@
+# Runtime: pywebview (the Edge WebView2 window).
+pywebview>=6.0
+# Dev / packager only: Pillow draws the icons.
+pillow>=10.0
+pytest>=8.0
+pyinstaller>=6.0
